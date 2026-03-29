@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d, #ff9a8b, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        /* Flower background */
+        .flower-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        /* Floating hearts in background */
+        .heart-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.2);
+            font-size: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Login Page */
+        .login-container {
+            /* Fallback for unsupported browsers */
+            background: rgba(255, 255, 255, 0.1);
+            
+            /* Modern browsers with backdrop-filter */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 1s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .login-container h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4081;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-container .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff4081;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 175, 204, 0.8);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+            color: #333;
+        }
+
+        input:focus {
+            border-color: #ff4081;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.2);
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .login-btn, .boyfriend-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn {
+            background: linear-gradient(to right, #ff4081, #ff7eb3);
+            color: white;
+        }
+
+        .boyfriend-btn {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+        }
+
+        .login-btn:hover, .boyfriend-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .error-message {
+            color: #ff4081;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            min-height: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Pages */
+        .card-container {
+            display: none;
+            /* Fallback for unsupported browsers */
+            background: rgba(255, 255, 255, 0.95);
+            
+            /* Modern browsers with backdrop-filter */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            animation: fadeIn 0.8s ease;
+            margin: 20px auto;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Custom scrollbar */
+        .card-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .card-container::-webkit-scrollbar-track {
+            background: rgba(255, 175, 204, 0.1);
+            border-radius: 10px;
+        }
+
+        .card-container::-webkit-scrollbar-thumb {
+            background: #ff7eb3;
+            border-radius: 10px;
+        }
+
+        .card-container::-webkit-scrollbar-thumb:hover {
+            background: #ff4081;
+        }
+
+        .gif-container {
+            height: 200px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .message {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #000000;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .date-details {
+            text-align: left;
+            background: #fff5f7;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 175, 204, 0.3);
+        }
+
+        .date-details h3 {
+            color: #000000;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ffafcc;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-item h4 {
+            color: #ff7eb3;
+            margin-bottom: 5px;
+        }
+
+        .detail-item p {
+            color: #333;
+        }
+
+        /* Button Styles */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 175, 204, 0.3);
+        }
+
+        .valentine-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 120px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(to right, #ff4081, #ff7eb3);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+        }
+
+        .no-btn {
+            background: linear-gradient(to right, #b0b0b0, #d0d0d0);
+            color: #666;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.4);
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Thank you page */
+        .heart-gif {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-gif img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Moving "no" button - SUPER SENSITIVE */
+        .no-btn.runaway {
+            position: fixed;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        /* Make "no" button in final page more obvious */
+        .final-page .no-btn {
+            position: absolute;
+            cursor: not-allowed;
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateX(-5px); }
+            to { transform: translateX(5px); }
+        }
+
+        /* Final page with giant yes button */
+        .giant-yes {
+            transform: scale(1.8);
+            z-index: 100;
+            position: relative;
+        }
+
+        /* Boyfriend Monitor Page */
+        .monitor-container {
+            /* Fallback for unsupported browsers */
+            background: rgba(255, 255, 255, 0.95);
+            
+            /* Modern browsers with backdrop-filter */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            animation: fadeIn 0.8s ease;
+            display: none;
+            margin: 20px auto;
+            overflow-y: auto;
+        }
+
+        .monitor-title {
+            color: #36d1dc;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .response-log {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 200px;
+            margin-bottom: 30px;
+            text-align: left;
+            border: 2px solid #36d1dc;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            animation: highlight 1s ease;
+        }
+
+        @keyframes highlight {
+            0% { background-color: rgba(54, 209, 220, 0.3); }
+            100% { background-color: transparent; }
+        }
+
+        .log-time {
+            color: #36d1dc;
+            font-weight: 600;
+        }
+
+        .log-answer {
+            color: #ff4081;
+            font-weight: 600;
+        }
+
+        .log-button {
+            color: #5b86e5;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .monitor-stats {
+            background: #fff5f7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-around;
+            border: 2px solid rgba(255, 175, 204, 0.3);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff4081;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .back-btn {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .heartbeat {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px 0;
+                align-items: flex-start;
+            }
+            
+            .login-container, .card-container, .monitor-container {
+                padding: 25px;
+                width: 95%;
+                max-height: 85vh;
+                margin: 10px auto;
+            }
+            
+            .login-container h1 {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.8rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .valentine-btn {
+                width: 100%;
+            }
+            
+            .giant-yes {
+                transform: scale(1.4);
+            }
+            
+            .gif-container {
+                height: 150px;
+            }
+            
+            .heart-gif {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .monitor-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Flower background -->
+    <div class="flower-bg" id="flowerBackground"></div>
+    
+    <!-- Background hearts -->
+    <div class="heart-bg" id="heartBackground"></div>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <h1>My Valentine</h1>
+        <p class="subtitle">This is for you Ganda</p>
+        
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter what's in your heart..." autocomplete="off">
+            <div class="hint">Enter your Username</div>
+        </div>
+        
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter the special word..." autocomplete="off">
+            <div class="hint">Hint: Ikaw to palagi!</div>
+        </div>
+        
+        <button class="login-btn" id="loginBtn">Access My Invitation</button>
+        <button class="boyfriend-btn" id="boyfriendBtn">Boyfriend's Monitor</button>
+        
+        <div class="error-message" id="loginError"></div>
+    </div>
+
+    <!-- Invitation Card Page 1 -->
+    <div class="card-container" id="cardPage1">
+        <div class="gif-container">
+            <img src="Cat.webp" alt="Cat animation">
+        </div>
+        
+        <div class="message">
+            My heart has been waiting for this moment...<br>
+            Will you be my Valentine Ganda?
+        </div>
+        
+        <div class="button-group">
+            <button class="valentine-btn yes-btn" id="yesBtn1">YES! 💖</button>
+            <button class="valentine-btn no-btn" id="noBtn1">No, sorry</button>
+        </div>
+    </div>
+
+    <!-- Invitation Card Page 2 (First "no") -->
+    <div class="card-container" id="cardPage2">
+        <div class="gif-container">
+            <img src="sadPuppy.webp" alt="Sad puppy">
+        </div>
+        
+        <div class="message">
+            Are you sure? hindi kaba na aawa sakin?<br>
+            Please say Yes.
+        </div>
+        
+        <div class="button-group">
+            <button class="valentine-btn yes-btn" id="yesBtn2" style="transform: scale(1.2);">YES! 💖</button>
+            <button class="valentine-btn no-btn" id="noBtn2">Still No</button>
+        </div>
+    </div>
+
+    <!-- Invitation Card Page 3 (Second "no") -->
+    <div class="card-container" id="cardPage3">
+        <div class="gif-container">
+            <img src="catplease.webp" alt="pleasing Cat">
+        </div>
+        
+        <div class="message">
+            I'll make it the best Valentine's ever!<br>
+            Please say Yeeeeees?
+        </div>
+        
+        <div class="button-group">
+            <button class="valentine-btn yes-btn" id="yesBtn3" style="transform: scale(1.5);">YES! 💖</button>
+            <button class="valentine-btn no-btn" id="noBtn3">Really No</button>
+        </div>
+    </div>
+
+    <!-- Invitation Card Page 4 (Final "no") -->
+    <div class="card-container final-page" id="cardPage4">
+        <div class="gif-container">
+            <img src="determined.webp" alt="Determined">
+        </div>
+        
+        <div class="message">
+           Ah ayaw mo talaga ah. I'm not giving up! You HAVE to be my Valentine!
+        </div>
+        
+        <div class="button-group">
+            <button class="valentine-btn yes-btn giant-yes" id="yesBtn4">YES! 💖</button>
+            <button class="valentine-btn no-btn" id="noBtn4">No</button>
+        </div>
+    </div>
+
+    <!-- Date Plan Page -->
+    <div class="card-container" id="datePlanPage">
+        <div class="gif-container">
+            <img src="flowers.gif" alt="Flowers GIF" onerror="this.onerror=null; this.src='https://media.giphy.com/media/3o7abldj0b3rxrZUxW/giphy.gif';">
+        </div>
+        
+        <div class="message">
+            Yey! You made me the happiest! Here's our plan:
+        </div>
+        
+        <div class="date-details">
+            <h3>Our Perfect Valentine's Date</h3>
+            <div class="detail-item">
+                <h4>📅 When</h4>
+                <p>February 14th, 7:00 PM</p>
+            </div>
+            <div class="detail-item">
+                <h4>📍 Where</h4>
+                <p>Picnic date at the Yambo Lake(I'll pick you up okay?)</p>
+            </div>
+            <div class="detail-item">
+                <h4>👚 What to Wear</h4>
+                <p>Our Pink Couple T-shirt, <br>
+                    or you can ware pink dress Ganda
+                </p>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button class="valentine-btn yes-btn" id="okayBtn">It's Perfect! 💕</button>
+        </div>
+    </div>
+
+    <!-- Thank You Page -->
+    <div class="card-container" id="thankYouPage">
+        <div class="gif-container">
+            <img src="catkiss.webp" alt="Cat kissing">
+        </div>
+        
+        <div class="message heartbeat">
+            Thank you for saying yes!<br>
+            I can't wait for our special day!<br>
+            I Love You.
+        </div>
+        
+        <div class="button-group">
+            <button class="valentine-btn yes-btn" id="loveYouTooBtn">I Love You Too! 💘</button>
+        </div>
+    </div>
+
+   <!-- Final Heart Page -->
+<div class="card-container" id="finalHeartPage">
+    <div class="heart-gif">
+        <img src="rose.webp" alt="Heart fireworks">
+    </div>
+    
+    <div class="message heartbeat">
+        You just made my whole year!<br>
+        See you on Valentine's Day, my love! 💖
+    </div>
+    
+    <div class="button-group">
+        <button class="valentine-btn yes-btn" id="backToLoginBtn">Back -></button>
+    </div>
+</div>
+
+    <!-- Boyfriend Monitor Page -->
+    <div class="monitor-container" id="monitorPage">
+        <h1 class="monitor-title">Boyfriend's Monitor</h1>
+        
+        <div class="gif-container">
+            <img src="detective.webp" alt="Detective">
+        </div>
+        
+        <div class="message">
+            Live Monitoring: Nakikita ko sagot mo Ganda
+        </div>
+        
+        <div class="monitor-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="totalClicks">0</div>
+                <div class="stat-label">Total Clicks</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="yesClicks">0</div>
+                <div class="stat-label">YES Clicks</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="noClicks">0</div>
+                <div class="stat-label">NO Clicks</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="pageViews">0</div>
+                <div class="stat-label">Page Views</div>
+            </div>
+        </div>
+        
+        <div class="response-log" id="responseLog">
+            <div class="log-entry">
+                <span class="log-time">[System Started]</span> <span class="log-answer">Monitoring initialized...</span>
+            </div>
+        </div>
+        
+        <button class="back-btn" id="backFromMonitorBtn">Back to Login</button>
+    </div>
+
+    <script>
+        // Create flower background
+        function createFlowers() {
+            const flowerBg = document.getElementById('flowerBackground');
+            const flowers = ['🌹', '🌸', '🌺', '🌷', '💐', '🌻', '🌼'];
+            
+            for (let i = 0; i < 15; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = `${Math.random() * 100}%`;
+                flower.style.top = `${Math.random() * 100}%`;
+                flower.style.animationDelay = `${Math.random() * 8}s`;
+                flower.style.fontSize = `${20 + Math.random() * 25}px`;
+                flowerBg.appendChild(flower);
+            }
+        }
+
+        // Create background hearts
+        function createHearts() {
+            const heartBg = document.getElementById('heartBackground');
+            const emojis = ['💖', '💕', '💘', '💓', '💗', '💞', '🌹', '🌹', '🥀'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${15 + Math.random() * 20}px`;
+                heartBg.appendChild(heart);
+            }
+        }
+
+
+// Back to login button on final page
+document.getElementById('backToLoginBtn').addEventListener('click', function() {
+    addToResponseLog('Clicked "Back to Login" from final page');
+    showPage('loginPage');
+    // Clear the login fields
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('loginError').textContent = '';
+    document.getElementById('username').focus();
+});
+
+        // State management
+        let currentPage = 'loginPage';
+        let noButtonClickCount = 0;
+        let responseLog = [];
+        let isNoButtonRunningAway = false;
+        
+        // Monitoring statistics
+        let monitoringStats = {
+            totalClicks: 0,
+            yesClicks: 0,
+            noClicks: 0,
+            pageViews: 0,
+            buttonPresses: []
+        };
+
+        // Page switching function
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.login-container, .card-container, .monitor-container').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show the requested page
+            document.getElementById(pageId).style.display = 'block';
+            currentPage = pageId;
+            
+            // Scroll to top when changing pages
+            if (document.getElementById(pageId)) {
+                document.getElementById(pageId).scrollTop = 0;
+            }
+            
+            // Track page view for monitoring
+            if (pageId.startsWith('cardPage') || pageId === 'datePlanPage' || pageId === 'thankYouPage' || pageId === 'finalHeartPage') {
+                const pageNames = {
+                    'cardPage1': 'Initial invitation',
+                    'cardPage2': 'First rejection follow-up',
+                    'cardPage3': 'Second rejection follow-up',
+                    'cardPage4': 'Final persuasive page',
+                    'datePlanPage': 'Date plan details',
+                    'thankYouPage': 'Thank you message',
+                    'finalHeartPage': 'Final celebration'
+                };
+                
+                if (pageNames[pageId]) {
+                    addToResponseLog(`Viewed page: ${pageNames[pageId]}`, 'pageview');
+                    monitoringStats.pageViews++;
+                    updateMonitorStats();
+                }
+            }
+        }
+
+        // Add entry to response log with button tracking
+        function addToResponseLog(action, type = 'button', buttonName = '') {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+            
+            // Track button press statistics
+            if (type === 'button') {
+                monitoringStats.totalClicks++;
+                if (action.includes('YES')) {
+                    monitoringStats.yesClicks++;
+                } else if (action.includes('NO')) {
+                    monitoringStats.noClicks++;
+                }
+                
+                // Store detailed button press info
+                monitoringStats.buttonPresses.push({
+                    time: timeString,
+                    action: action,
+                    button: buttonName,
+                    page: currentPage
+                });
+                
+                updateMonitorStats();
+            }
+            
+            responseLog.unshift({
+                time: timeString,
+                action: action,
+                type: type
+            });
+            
+            updateResponseLogDisplay();
+        }
+
+        // Update the response log display
+        function updateResponseLogDisplay() {
+            const logContainer = document.getElementById('responseLog');
+            if (!logContainer) return;
+            
+            // Keep only last 20 entries
+            const displayLog = responseLog.slice(0, 20);
+            
+            logContainer.innerHTML = '';
+            
+            displayLog.forEach(entry => {
+                const logEntry = document.createElement('div');
+                logEntry.classList.add('log-entry');
+                
+                let buttonInfo = '';
+                if (entry.type === 'button') {
+                    if (entry.action.includes('YES')) {
+                        buttonInfo = ' <span class="log-button">[YES Button]</span>';
+                    } else if (entry.action.includes('NO')) {
+                        buttonInfo = ' <span class="log-button">[NO Button]</span>';
+                    } else {
+                        buttonInfo = ' <span class="log-button">[Button]</span>';
+                    }
+                }
+                
+                logEntry.innerHTML = `<span class="log-time">${entry.time}:</span> <span class="log-answer">${entry.action}</span>${buttonInfo}`;
+                logContainer.appendChild(logEntry);
+            });
+        }
+
+        // Update monitoring statistics display
+        function updateMonitorStats() {
+            document.getElementById('totalClicks').textContent = monitoringStats.totalClicks;
+            document.getElementById('yesClicks').textContent = monitoringStats.yesClicks;
+            document.getElementById('noClicks').textContent = monitoringStats.noClicks;
+            document.getElementById('pageViews').textContent = monitoringStats.pageViews;
+        }
+
+        // Make "no" button run away from cursor - SUPER SENSITIVE VERSION
+        function makeNoButtonRunAway(buttonId) {
+            if (isNoButtonRunningAway) return;
+            isNoButtonRunningAway = true;
+            
+            const noBtn = document.getElementById(buttonId);
+            if (!noBtn) return;
+            
+            noBtn.classList.add('runaway');
+            
+            // Store original position
+            const originalLeft = noBtn.offsetLeft;
+            const originalTop = noBtn.offsetTop;
+            
+            // Make button run away VERY aggressively
+            document.addEventListener('mousemove', function runAwayHandler(e) {
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+                
+                const mouseX = e.clientX;
+                const mouseY = e.clientY;
+                
+                const distance = Math.sqrt(Math.pow(mouseX - btnCenterX, 2) + Math.pow(mouseY - btnCenterY, 2));
+                
+                // SUPER SENSITIVE - reacts from much farther away
+                if (distance < 250) {
+                    // Calculate direction away from cursor
+                    const angle = Math.atan2(mouseY - btnCenterY, mouseX - btnCenterX);
+                    
+                    // Move MUCH farther and faster
+                    const moveDistance = 300;
+                    const moveX = Math.cos(angle + Math.PI) * moveDistance;
+                    const moveY = Math.sin(angle + Math.PI) * moveDistance;
+                    
+                    // Calculate new position
+                    let newX = originalLeft + moveX;
+                    let newY = originalTop + moveY;
+                    
+                    // Keep button within viewport bounds
+                    const viewportWidth = window.innerWidth;
+                    const viewportHeight = window.innerHeight;
+                    
+                    newX = Math.max(10, Math.min(newX, viewportWidth - noBtn.offsetWidth - 10));
+                    newY = Math.max(10, Math.min(newY, viewportHeight - noBtn.offsetHeight - 10));
+                    
+                    noBtn.style.left = `${newX}px`;
+                    noBtn.style.top = `${newY}px`;
+                }
+            });
+            
+            // Make button randomly move sometimes even without cursor near
+            const randomMoveInterval = setInterval(() => {
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                
+                const randomX = Math.random() * (viewportWidth - noBtn.offsetWidth - 20) + 10;
+                const randomY = Math.random() * (viewportHeight - noBtn.offsetHeight - 20) + 10;
+                
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+            }, 800);
+            
+            // Store interval ID to clear later if needed
+            noBtn.dataset.randomMoveInterval = randomMoveInterval;
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createFlowers();
+            createHearts();
+            showPage('loginPage');
+            
+            // Set focus to username field
+            document.getElementById('username').focus();
+            
+            // Login functionality
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+                
+                // Check both username and password
+                const isUsernameCorrect = username.toLowerCase() === "i love you";
+                const isPasswordCorrect = password.toLowerCase() === "ganda";
+                
+                if (isUsernameCorrect && isPasswordCorrect) {
+                    addToResponseLog('Successful login to invitation', 'login');
+                    showPage('cardPage1');
+                } else if (!isUsernameCorrect && !isPasswordCorrect) {
+                    document.getElementById('loginError').textContent = 
+                        "Both username and password are incorrect. Username must be 'I love you' and password must be 'Ganda'";
+                } else if (!isUsernameCorrect) {
+                    document.getElementById('loginError').textContent = 
+                        "Incorrect username. It must be exactly: 'I love you'";
+                } else if (!isPasswordCorrect) {
+                    document.getElementById('loginError').textContent = 
+                        "Incorrect password. Hint: It means 'beautiful' in Filipino";
+                }
+            });
+            
+            // Boyfriend monitor button
+            document.getElementById('boyfriendBtn').addEventListener('click', function() {
+                showPage('monitorPage');
+                addToResponseLog('Boyfriend accessed monitor page', 'monitor');
+            });
+            
+            // Back from monitor button
+            document.getElementById('backFromMonitorBtn').addEventListener('click', function() {
+                showPage('loginPage');
+            });
+            
+            // Page 1 buttons - with detailed monitoring
+            document.getElementById('yesBtn1').addEventListener('click', function() {
+                addToResponseLog('Clicked YES on initial invitation', 'button', 'yesBtn1');
+                showPage('datePlanPage');
+            });
+            
+            document.getElementById('noBtn1').addEventListener('click', function() {
+                noButtonClickCount = 1;
+                addToResponseLog('Clicked NO on initial invitation', 'button', 'noBtn1');
+                showPage('cardPage2');
+            });
+            
+            // Page 2 buttons
+            document.getElementById('yesBtn2').addEventListener('click', function() {
+                addToResponseLog('Clicked YES after first rejection', 'button', 'yesBtn2');
+                showPage('datePlanPage');
+            });
+            
+            document.getElementById('noBtn2').addEventListener('click', function() {
+                noButtonClickCount = 2;
+                addToResponseLog('Clicked NO again on second attempt', 'button', 'noBtn2');
+                showPage('cardPage3');
+            });
+            
+            // Page 3 buttons
+            document.getElementById('yesBtn3').addEventListener('click', function() {
+                addToResponseLog('Clicked YES after second rejection', 'button', 'yesBtn3');
+                showPage('datePlanPage');
+            });
+            
+            document.getElementById('noBtn3').addEventListener('click', function() {
+                noButtonClickCount = 3;
+                addToResponseLog('Clicked NO again on third attempt', 'button', 'noBtn3');
+                showPage('cardPage4');
+                // Start making the button run away immediately
+                setTimeout(() => makeNoButtonRunAway('noBtn4'), 50);
+            });
+            
+            // Page 4 buttons
+            document.getElementById('yesBtn4').addEventListener('click', function() {
+                addToResponseLog('Finally clicked YES on final page', 'button', 'yesBtn4');
+                showPage('datePlanPage');
+                // Reset the runaway state
+                isNoButtonRunningAway = false;
+            });
+            
+            // Date plan page
+            document.getElementById('okayBtn').addEventListener('click', function() {
+                addToResponseLog('Approved the date plan', 'button', 'okayBtn');
+                showPage('thankYouPage');
+            });
+            
+            // Thank you page
+            document.getElementById('loveYouTooBtn').addEventListener('click', function() {
+                addToResponseLog('Clicked "I Love You Too" button', 'button', 'loveYouTooBtn');
+                showPage('finalHeartPage');
+            });
+            
+            // Allow Enter key to submit login
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('loginBtn').click();
+                }
+            });
+            
+            // Also allow Enter in username field
+            document.getElementById('username').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('password').focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
